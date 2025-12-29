@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Details — BookShelf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#FF6B6B; --accent2:#FFD166; --muted:#e0e0e0;
+  --glass: rgba(255,255,255,0.15); --radius:20px; --shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+  color:#fff; min-height:100vh;
+  background: url('images/image12.jpeg') center/cover no-repeat fixed;
+  display:flex; flex-direction:column; position:relative;
+}
+body::before{
+  content:''; position:absolute; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:-1;
+}
+
+/* NAVBAR */
+.nav{display:flex; justify-content:space-between; align-items:center; padding:20px 40px; backdrop-filter:blur(8px); background:rgba(255,255,255,0.05);}
+.brand{display:flex; align-items:center; gap:12px;}
+.logo{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,#FF6B6B,#FFD166);display:flex;align-items:center;justify-content:center;color:#1b1b1b;font-weight:700;font-family:'Playfair Display', serif;font-size:24px;}
+.brand h1{margin:0;font-size:20px;letter-spacing:1px;}
+
+/* DETAIL SECTION */
+.container{
+  flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px;
+}
+.detail-card{
+  background: var(--glass); backdrop-filter: blur(15px);
+  padding:40px; border-radius: var(--radius); box-shadow: var(--shadow);
+  width:95%; max-width:1000px; display:flex; gap:50px; align-items:center;
+  animation: slideUp 0.8s ease;
+}
+.book-img-large{
+  width:320px; height:480px; object-fit: contain;
+  background: rgba(0,0,0,0.2); border-radius:15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.info-side{ flex:1; }
+.info-side h1{ font-family:'Playfair Display', serif; font-size:48px; color:var(--accent2); margin-bottom:10px; }
+.info-side h3{ font-size:20px; color:var(--muted); font-weight:400; margin-bottom:20px; }
+.price{ font-size:32px; font-weight:700; color:var(--accent); margin-bottom:25px; }
+.description{ line-height:1.7; color:rgba(255,255,255,0.8); margin-bottom:35px; font-size:16px; }
+
+/* BUTTONS */
+.btn-box{ display:flex; gap:20px; }
+.btn{
+  padding:15px 35px; border:none; border-radius:12px; font-weight:700; cursor:pointer; transition:0.3s; font-size:16px;
+}
+.btn-cart{ background: linear-gradient(90deg, var(--accent), var(--accent2)); color:#1b1b1b; }
+.btn-back{ background: rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); }
+.btn:hover{ transform:scale(1.05); filter:brightness(1.1); }
+
+@keyframes slideUp{ from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);} }
+
+@media(max-width:850px){
+  .detail-card{ flex-direction:column; text-align:center; padding:30px 20px; }
+  .btn-box{ justify-content:center; }
+  .book-img-large{ width:220px; height:330px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><div class="logo">B</div><div><h1>BookShelf</h1></div></div>
+  <div class="nav-links">
+    <a href="home.html" style="color:#fff; text-decoration:none; font-weight:600;">Back to Home</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="detail-card" id="detailContent">
+    </div>
+</div>
+
+<script>
+window.onload = function() {
+  const bookData = localStorage.getItem('selectedBook');
+  const display = document.getElementById('detailContent');
+
+  if(!bookData) {
+    display.innerHTML = "<h1>No book selected. Please go back to categories.</h1>";
+    return;
+  }
+
+  const book = JSON.parse(bookData);
+
+  display.innerHTML = `
+    <img src="${book.cover}" class="book-img-large" alt="${book.title}">
+    <div class="info-side">
+      <h1>${book.title}</h1>
+      <h3>By ${book.author}</h3>
+      <div class="price">$${book.price}</div>
+      <p class="description">
+        Dive into the world of <b>${book.title}</b>. This masterpiece by ${book.author} 
+        is a must-read for anyone looking to expand their horizons. Now available in 
+        our premium collection at BookShelf.
+      </p>
+      <div class="btn-box">
+        <button class="btn btn-cart" onclick="addToCart()">Add to Cart</button>
+        <button class="btn btn-back" onclick="window.location.href='books_category.html'">Back to Books</button>
+      </div>
+    </div>
+  `;
+};
+
+function addToCart() {
+  const book = JSON.parse(localStorage.getItem('selectedBook'));
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  cart.push(book);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  
+  alert(book.title + " has been added to your cart! 🛒");
+}
+</script>
+</body>
+</html>
